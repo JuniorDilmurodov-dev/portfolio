@@ -16,7 +16,6 @@ export const profile = {
   email: "juniordilmurodov@gmail.com",
   telegram: "https://t.me/junior_dilmurodov",
   github: "https://github.com/JuniorDilmurodov9979",
-  /** Drop the matching file into /public to enable the download button. */
   resumePath: "/jasur-dilmurodov-cv.pdf",
 } as const;
 
@@ -60,7 +59,7 @@ export const projects: readonly Project[] = [
     href: "https://legal-bridge.kuprikqurilish.uz",
     domain: "legal-bridge.kuprikqurilish.uz",
     access: "login",
-    image: null,
+    image: "/work/legal-bridge.jpg",
     tags: ["React", "TypeScript", "Tailwind CSS", "i18n (UZ / RU)", "REST API"],
   },
   {
@@ -68,10 +67,9 @@ export const projects: readonly Project[] = [
     title: "Internal ERP Platform",
     description:
       "Document exchange and task routing used daily by 50+ employees across management teams. Built dynamic tables, status tracking and the reporting interfaces on top of them.",
-    href: "https://loyiha.kuprikqurilish.uz",
     domain: "loyiha.kuprikqurilish.uz",
     access: "internal",
-    image: null,
+    image: "/work/loyiha.jpg",
     tags: ["React", "TypeScript", "TanStack Query", "Zustand", "RBAC"],
   },
   {

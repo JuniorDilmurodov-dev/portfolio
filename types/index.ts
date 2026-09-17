@@ -6,8 +6,8 @@ export interface Project {
   readonly slug: string;
   readonly title: string;
   readonly description: string;
-  /** Public URL of the live deployment. */
-  readonly href: string;
+  /** Public URL of the live deployment, or absent when nothing is reachable without internal credentials. */
+  readonly href?: string;
   /** Domain shown on the card, without protocol. */
   readonly domain: string;
   readonly access: ProjectAccess;

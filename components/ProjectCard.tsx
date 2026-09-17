@@ -2,7 +2,7 @@
 
 import { motion, type Variants } from "motion/react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import type { Project, ProjectAccess } from "@/types";
 
@@ -52,27 +52,45 @@ const ACCESS_LABEL: Record<ProjectAccess, string | null> = {
   internal: "Internal system",
 };
 
+function subscribeToHoverCapability(onChange: () => void): () => void {
+  const query = window.matchMedia("(hover: none)");
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getHoverCapabilitySnapshot(): boolean {
+  return window.matchMedia("(hover: none)").matches;
+}
+
+function getHoverCapabilityServerSnapshot(): boolean {
+  return false;
+}
+
 export default function ProjectCard({
   project,
 }: ProjectCardProps): React.JSX.Element {
   const accessLabel = ACCESS_LABEL[project.access];
+  const isLinkable = project.href !== undefined;
 
   // Devices with no hover (touch) get the same glass reveal by scrolling
   // the card into view instead.
-  const [isTouch, setIsTouch] = useState<boolean>(false);
-  useEffect(() => {
-    setIsTouch(window.matchMedia("(hover: none)").matches);
-  }, []);
+  const isTouch = useSyncExternalStore(
+    subscribeToHoverCapability,
+    getHoverCapabilitySnapshot,
+    getHoverCapabilityServerSnapshot,
+  );
+
+  const Container = isLinkable ? motion.a : motion.div;
 
   return (
-    <motion.a
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Container
+      href={isLinkable ? project.href : undefined}
+      target={isLinkable ? "_blank" : undefined}
+      rel={isLinkable ? "noopener noreferrer" : undefined}
       initial="rest"
       animate="rest"
       whileHover="hover"
-      whileFocus="hover"
+      whileFocus={isLinkable ? "hover" : undefined}
       whileInView={isTouch ? "hover" : undefined}
       viewport={isTouch ? { once: true, amount: 0.5 } : undefined}
       variants={card}
@@ -111,12 +129,14 @@ export default function ProjectCard({
           <h3 className="font-display text-lg tracking-tight sm:text-xl">
             {project.title}
           </h3>
-          <span
-            aria-hidden="true"
-            className="mt-1 font-mono text-sm text-muted"
-          >
-            ↗
-          </span>
+          {isLinkable ? (
+            <span
+              aria-hidden="true"
+              className="mt-1 font-mono text-sm text-muted"
+            >
+              ↗
+            </span>
+          ) : null}
         </div>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -152,7 +172,9 @@ export default function ProjectCard({
         </div>
       </div>
 
-      <span className="sr-only">(opens in a new tab)</span>
-    </motion.a>
+      {isLinkable ? (
+        <span className="sr-only">(opens in a new tab)</span>
+      ) : null}
+    </Container>
   );
 }
