@@ -104,24 +104,28 @@ export default function ProjectCard({
 
       {project.image === null ? (
         // Keeps every card the same shape when there is nothing to show.
-        <div className="flex aspect-16/10 w-full items-center justify-center border-b border-hairline bg-hairline/40">
+        <div className="flex aspect-16/9 w-full items-center justify-center border-b border-hairline bg-hairline/40">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             {accessLabel ?? "No preview"}
           </p>
         </div>
       ) : (
-        <motion.div
-          variants={preview}
-          className="relative aspect-16/10 w-full overflow-hidden border-b border-hairline"
-        >
-          <Image
-            src={project.image}
-            alt={`${project.title} interface`}
-            fill
-            sizes="(min-width: 640px) 50vw, 100vw"
-            className="object-cover object-top"
-          />
-        </motion.div>
+        // The screenshot sits inset like a window on a muted panel, so it reads
+        // as a preview rather than a full-bleed photo and its edges never crop.
+        <div className="aspect-16/9 w-full overflow-hidden border-b border-hairline bg-hairline/40 px-3 pt-3 sm:px-4 sm:pt-4">
+          <motion.div
+            variants={preview}
+            className="relative h-full w-full overflow-hidden rounded-t-md border border-b-0 border-hairline shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)]"
+          >
+            <Image
+              src={project.image}
+              alt={`${project.title} interface`}
+              fill
+              sizes="(min-width: 640px) 45vw, 90vw"
+              className="object-cover object-left-top"
+            />
+          </motion.div>
+        </div>
       )}
 
       <div className="flex flex-1 flex-col p-6 md:p-8">

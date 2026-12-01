@@ -59,7 +59,7 @@ export const projects: readonly Project[] = [
     href: "https://xarajat-uz.vercel.app",
     domain: "xarajat-uz.vercel.app",
     access: "login",
-    image: "/work/xarajat.jpg",
+    image: "/work/xarajat-app.jpg",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "OpenAI", "PWA"],
   },
   {
