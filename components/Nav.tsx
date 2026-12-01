@@ -117,6 +117,7 @@ export default function Nav(): React.JSX.Element {
   const isHome = pathname === "/";
   const [activeId, setActiveId] = useState<string>("");
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
   // navigator.deviceMemory is Chromium-only; when it's unavailable (Safari,
   // Firefox) we assume adequate memory rather than disabling the effect.
@@ -180,6 +181,14 @@ export default function Nav(): React.JSX.Element {
       window.history.replaceState(null, "", href === "#top" ? " " : href);
     },
     [lenis],
+  );
+
+  const handleMobileNavigate = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, href: string): void => {
+      setIsMenuOpen(false);
+      scrollTo(event, href);
+    },
+    [scrollTo],
   );
 
   // Blur is a real GPU cost on low-memory devices; fall back to a solid
@@ -258,7 +267,7 @@ export default function Nav(): React.JSX.Element {
             </Link>
           )}
 
-          <nav aria-label="Sections" className="relative">
+          <nav aria-label="Sections" className="relative hidden sm:block">
             <ul className="flex items-center gap-3 sm:gap-7">
               {navLinks.map((link) => (
                 <NavItem
@@ -276,8 +285,108 @@ export default function Nav(): React.JSX.Element {
               ))}
             </ul>
           </nav>
+
+          <button
+            type="button"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className={`relative z-10 flex h-8 w-8 shrink-0 flex-col items-center justify-center gap-[5px] sm:hidden ${
+              isScrolled ? "text-paper" : "text-ink"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-px w-5 bg-current transition-transform duration-150 ${
+                isMenuOpen ? "translate-y-[6px] rotate-45" : ""
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`h-px w-5 bg-current transition-opacity duration-150 ${
+                isMenuOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`h-px w-5 bg-current transition-transform duration-150 ${
+                isMenuOpen ? "-translate-y-[6px] -rotate-45" : ""
+              }`}
+            />
+          </button>
         </div>
       </header>
+
+      {isMenuOpen ? (
+        <>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setIsMenuOpen(false)}
+            className="fixed inset-0 z-30 bg-ink/20 sm:hidden"
+          />
+          <nav
+            id="mobile-nav"
+            aria-label="Sections"
+            className="fixed inset-x-4 top-20 z-40 rounded-2xl border border-hairline bg-paper p-2 shadow-lg shadow-black/10 sm:hidden"
+          >
+            <ul className="flex flex-col">
+              {navLinks.map((link) => {
+                const isSectionAnchor = link.href.startsWith("#");
+                const isActive = isSectionAnchor
+                  ? activeId === link.href
+                  : pathname === link.href;
+                const itemClassName = `block rounded-xl px-4 py-3 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-150 ${
+                  isActive ? "text-accent" : "text-ink hover:text-accent"
+                }`;
+
+                if (isSectionAnchor && !isHome) {
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={`/${link.href}`}
+                        className={itemClassName}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                }
+
+                if (!isSectionAnchor) {
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        aria-current={isActive ? "true" : undefined}
+                        className={itemClassName}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-current={isActive ? "true" : undefined}
+                      className={itemClassName}
+                      onClick={(event) => handleMobileNavigate(event, link.href)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </>
+      ) : null}
     </>
   );
 }
