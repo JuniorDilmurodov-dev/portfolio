@@ -41,6 +41,28 @@ export const about: readonly string[] = [
 
 export const projects: readonly Project[] = [
   {
+    slug: "pcgo",
+    title: "PCGO — PC Club Finder",
+    description:
+      "A mobile-first web app for finding gaming PC clubs in Tashkent on a map or in a list. Filters by 24/7, refresh rate and night packages, sorting by nearest (geolocation) or cheapest, per-club pages with specs, pricing and directions, UZ / RU localization and an installable PWA.",
+    href: "https://pcgo.uz",
+    domain: "pcgo.uz",
+    access: "live",
+    image: "/work/pcgo.jpg",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Leaflet", "PWA", "i18n (UZ / RU)"],
+  },
+  {
+    slug: "xarajat",
+    title: "Xarajat — Expense Tracker",
+    description:
+      "A fast personal expense tracker with amounts in UZS, synced across devices. Weekly and monthly breakdowns, category charts and on-demand AI spending insights. Installable as a PWA with an offline fallback and optional daily push reminders.",
+    href: "https://xarajat-uz.vercel.app",
+    domain: "xarajat-uz.vercel.app",
+    access: "login",
+    image: "/work/xarajat.jpg",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "OpenAI", "PWA"],
+  },
+  {
     slug: "tender-analysis",
     title: "AI Tender Analysis System",
     description:

@@ -7,7 +7,7 @@ export const labProjects: readonly LabProject[] = [
     description:
       "A fast personal expense tracker (amounts in UZS). Weekly/monthly breakdowns, category charts, and on-demand AI spending insights. Installable as a PWA with offline fallback and optional daily push reminders.",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind", "OpenAI", "PWA"],
-    href: "https://money-tracker-omega-three.vercel.app/",
+    href: "https://xarajat-uz.vercel.app",
     repoUrl: "https://github.com/JuniorDilmurodov9979/money_tracker",
     status: "live",
     builtAt: "2026-08",
